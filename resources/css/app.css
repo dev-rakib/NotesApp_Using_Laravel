@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Manrope', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f8fbff;
+    --border: #dde5f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-strong: #1d4ed8;
+    --danger: #dc2626;
+    --radius: 14px;
+    --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+body {
+    color: var(--text);
+    background:
+        radial-gradient(circle at 8% -18%, rgba(37, 99, 235, 0.14), transparent 38%),
+        radial-gradient(circle at 92% -12%, rgba(14, 165, 233, 0.12), transparent 34%),
+        var(--bg);
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in oklab, white 90%, #eff6ff 10%);
+    backdrop-filter: blur(8px);
+}
+
+.app-brand {
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1e3a8a;
+}
+
+.ui-nav-link {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.ui-nav-link:hover,
+.ui-nav-link-active {
+    color: var(--primary);
+}
+
+.ui-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.ui-panel-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.ui-page {
+    padding-block: 2.25rem;
+}
+
+.ui-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.ui-title {
+    margin-top: 0.35rem;
+    font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1.07;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.ui-subtitle {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-radius: 10px;
+    padding: 0.62rem 0.95rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: 160ms ease;
+}
+
+.ui-btn-primary {
+    color: #fff;
+    background: linear-gradient(180deg, var(--primary), var(--primary-strong));
+}
+
+.ui-btn-primary:hover {
+    filter: brightness(0.95);
+}
+
+.ui-btn-secondary {
+    color: #1e293b;
+    border: 1px solid #cbd8ea;
+    background: #fff;
+}
+
+.ui-btn-secondary:hover {
+    background: #f8fbff;
+}
+
+.ui-btn-ghost {
+    color: #475569;
+}
+
+.ui-btn-ghost:hover {
+    background: #eef4ff;
+}
+
+.ui-btn-danger {
+    color: #fff;
+    background: var(--danger);
+}
+
+.ui-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.ui-field {
+    width: 100%;
+    border: 1px solid #ccd8ea;
+    border-radius: 10px;
+    background: #fff;
+    padding: 0.65rem 0.85rem;
+    outline: none;
+    transition: 120ms ease;
+}
+
+.ui-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.ui-kbd {
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    padding: 0.1rem 0.35rem;
+    background: #fff;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .app-container {
+        padding-inline: 0.85rem;
+    }
+
+    .ui-page {
+        padding-block: 1.45rem;
+    }
+}
